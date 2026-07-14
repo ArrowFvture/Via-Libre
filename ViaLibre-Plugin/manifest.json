@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ViaLibre - Asistente de Navegación",
+  "version": "1.0",
+  "permissions": ["storage", "tabs", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ViaLibre"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/content.js"],
+      "css": ["scripts/content.css"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [{
+    "resources": ["libs/*", "libs/wasm/*", "tracker.html", "scripts/tracker.js"],
+    "matches": ["<all_urls>"]
+  }]
+}

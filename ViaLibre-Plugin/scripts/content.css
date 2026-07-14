@@ -1,0 +1,529 @@
+/* ─── PANEL FLOTANTE PRINCIPAL ───────────────────────────────────────── */
+#vialibre-panel-flotante {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%) scale(var(--panel-scale, 1));
+    transform-origin: right center;
+    width: calc(56px * var(--panel-scale, 1));
+    background: rgba(13, 27, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: calc(28px * var(--panel-scale, 1));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(12px * var(--panel-scale, 1)) 0;
+    z-index: 999999;
+    transition: transform 0.3s ease, width 0.3s ease;
+}
+
+.vialibre-boton {
+    width: calc(40px * var(--panel-scale, 1));
+    height: calc(40px * var(--panel-scale, 1));
+    margin: calc(6px * var(--panel-scale, 1)) 0;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.7) !important;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+
+.vialibre-boton svg {
+    fill: currentColor !important;
+    width: calc(22px * var(--panel-scale, 1)) !important;
+    height: calc(22px * var(--panel-scale, 1)) !important;
+    transition: transform 0.25s ease;
+}
+
+.vialibre-boton:hover {
+    background: rgba(0, 180, 216, 0.2) !important;
+    color: #00b4d8 !important;
+    border-color: rgba(0, 180, 216, 0.3);
+    transform: scale(1.1);
+}
+
+.vialibre-boton:hover svg {
+    transform: scale(1.1);
+}
+
+/* ─── BOTON ON/OFF ────────────────────────────────────────────────────── */
+#btn-toggle-gestos {
+    font-size: calc(12px * var(--panel-scale, 1));
+    font-weight: 800;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #00e676 !important;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px rgba(0, 230, 118, 0.3);
+}
+
+#btn-toggle-gestos.gestos-off {
+    color: #ff5252 !important;
+    text-shadow: 0 0 8px rgba(255, 82, 82, 0.3);
+}
+
+/* ─── CURSOR (colores configurables via CSS custom properties) ────────── */
+#vialibre-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle at 35% 35%, var(--cursor-color, rgba(0,180,216,0.9)), var(--cursor-color-alpha, rgba(0,180,216,0.4)));
+    border: 2px solid var(--cursor-color, rgba(0,180,216,0.8));
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2147483647; /* maximo posible, siempre visible sobre cualquier capa */
+    display: none;
+    will-change: transform;
+    box-shadow: 0 0 20px var(--cursor-glow, rgba(0,180,216,0.3)), inset 0 0 8px var(--cursor-glow-alpha, rgba(0,180,216,0.15));
+    transition: width 0.15s ease, height 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#vialibre-cursor::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+#vialibre-submenu-daltonismo {
+    position: fixed;
+    top: 50%;
+    right: 90px;
+    transform: translateY(-50%);
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    padding: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 999998;
+    min-width: 180px;
+}
+
+.vialibre-btn-filtro {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid transparent;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    transition: all 0.2s ease;
+    text-align: left;
+    width: 100%;
+}
+
+.vialibre-btn-filtro:hover {
+    background: rgba(0, 180, 216, 0.15);
+    color: #00b4d8;
+    border-color: rgba(0, 180, 216, 0.2);
+}
+
+.vialibre-btn-filtro.activo {
+    background: rgba(0, 230, 118, 0.15);
+    color: #00e676;
+    border-color: rgba(0, 230, 118, 0.3);
+}
+
+#vialibre-teclado-virtual {
+    position: fixed;
+    left: 50%;
+    bottom: 6vh;
+    transform: translateX(-50%) scale(var(--panel-scale, 1));
+    transform-origin: bottom center;
+    width: min(900px, calc(100vw - 24px));
+    max-width: 900px;
+    background: rgba(13, 27, 42, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+    padding: 18px 20px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000001;
+    overflow: hidden;
+    opacity: var(--kb-opacity, 0.92);
+    transition: opacity 0.15s ease;
+}
+
+.vialibre-teclado-fila {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    overflow-x: hidden;
+    padding: 0 2px;
+}
+
+.vialibre-tecla {
+    min-width: 48px;
+    min-height: 52px;
+    padding: 0 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+}
+
+.vialibre-tecla:hover {
+    background: rgba(0, 180, 216, 0.2);
+    color: #00b4d8;
+    transform: translateY(-2px);
+    border-color: rgba(0, 180, 216, 0.3);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.vialibre-tecla.activo {
+    background: rgba(0, 180, 216, 0.25);
+    color: #00b4d8;
+    border-color: rgba(0, 180, 216, 0.3);
+}
+
+.vialibre-tecla.tecla-larga {
+    min-width: 100px;
+}
+
+.vialibre-tecla.tecla-media {
+    min-width: 80px;
+}
+
+.vialibre-tecla.tecla-espacio {
+    min-width: 280px;
+    flex: 1;
+}
+
+/* ─── BURBUJA COLAPSADA (bolita con V al minimizar) ──────────────────── */
+#vialibre-burbuja {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%) scale(var(--panel-scale, 1));
+    transform-origin: right center;
+    width: calc(52px * var(--panel-scale, 1));
+    height: calc(52px * var(--panel-scale, 1));
+    background: linear-gradient(135deg, #00b4d8, #0096c7);
+    border-radius: 50%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 999999;
+    box-shadow: 0 4px 20px rgba(0, 180, 216, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+}
+
+#vialibre-burbuja:hover {
+    transform: translateY(-50%) scale(calc(1.1 * var(--panel-scale, 1)));
+    box-shadow: 0 6px 28px rgba(0, 180, 216, 0.55);
+}
+
+#vialibre-burbuja span {
+    color: white;
+    font-size: calc(22px * var(--panel-scale, 1));
+    font-weight: 800;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    letter-spacing: -1px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+}
+
+/* ─── BACKDROP Y MODAL DE CONFIGURACION (planos, como el teclado) ────── */
+#vialibre-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    z-index: 1000020;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#vialibre-modal-config {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(13, 27, 42, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 24px;
+    padding: 28px 32px;
+    width: min(400px, calc(100vw - 40px));
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 1000021; /* sobre el backdrop, bajo el cursor */
+    animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 20px)) scale(0.96); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.vialibre-config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vialibre-config-header h3 {
+    margin: 0;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.vialibre-config-cerrar {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.vialibre-config-cerrar:hover {
+    color: white;
+}
+
+.vialibre-config-grupo {
+    margin-bottom: 20px;
+}
+
+.vialibre-config-grupo label {
+    display: block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.vialibre-color-opciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.vialibre-color-muestra {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 3px solid transparent;
+    box-sizing: content-box;
+}
+
+.vialibre-color-muestra:hover {
+    transform: scale(1.15);
+}
+
+.vialibre-color-muestra.activo {
+    border-color: white;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.vialibre-config-grupo input[type="range"] {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.10);
+    border-radius: 3px;
+    outline: none;
+    margin-top: 4px;
+}
+
+.vialibre-config-grupo input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00b4d8, #0096c7);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 180, 216, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.vialibre-config-grupo input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00b4d8, #0096c7);
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.vialibre-config-grupo input[type="range"]:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 16px rgba(0, 180, 216, 0.6);
+}
+
+.vialibre-config-grupo span {
+    color: #00b4d8;
+    font-weight: 700;
+}
+
+.vialibre-config-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: right;
+}
+
+#btn-guardar-config {
+    background: linear-gradient(135deg, #00b4d8, #0096c7);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 16px rgba(0, 180, 216, 0.3);
+    letter-spacing: 0.3px;
+}
+
+#btn-guardar-config:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 180, 216, 0.4);
+}
+
+#btn-guardar-config:active {
+    transform: translateY(0);
+}
+
+/* ─── ALERTA DE BAJA ILUMINACION ──────────────────────────────────────── */
+#vialibre-alerta-luz {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 152, 0, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    z-index: 2147483646;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 480px;
+    animation: alertaSlideDown 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#vialibre-alerta-luz.vialibre-alerta-oculta {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+    pointer-events: none;
+}
+
+@keyframes alertaSlideDown {
+    from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.vialibre-alerta-icono {
+    font-size: 32px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.vialibre-alerta-texto {
+    flex: 1;
+}
+
+.vialibre-alerta-texto strong {
+    display: block;
+    color: #1a1a2e;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin-bottom: 4px;
+}
+
+.vialibre-alerta-texto p {
+    margin: 0;
+    color: rgba(26, 26, 46, 0.8);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.4;
+}
+
+#btn-cerrar-alerta-luz {
+    background: rgba(26, 26, 46, 0.15);
+    border: none;
+    color: #1a1a2e;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#btn-cerrar-alerta-luz:hover {
+    background: rgba(26, 26, 46, 0.25);
+    transform: scale(1.05);
+}
